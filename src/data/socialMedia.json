@@ -1,6 +1,12 @@
 {
   "youtubeMessages": [
     {
+      "image": "https://i3.ytimg.com/vi/bMcTZjEJoEg/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=bMcTZjEJoEg",
+      "date": "24 dez",
+      "title": "CANTATA DE NATAL - COMUNIDADE BATISTA DA RESTAURAÇÃO - Sessão 2"
+    },
+    {
       "image": "https://i2.ytimg.com/vi/qWxnqLNLWRc/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=qWxnqLNLWRc",
       "date": "16 dez",
@@ -17,12 +23,6 @@
       "url": "https://www.youtube.com/watch?v=vPW8066hZHY",
       "date": "07 dez",
       "title": "CULTO DA FAMILIA    - 06/12/2026"
-    },
-    {
-      "image": "https://i3.ytimg.com/vi/vCD3huiOcrs/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=vCD3huiOcrs",
-      "date": "07 dez",
-      "title": "CULTO DA FAMILIA   - 29 | 11 | 2026"
     }
   ],
   "instagramPosts": [
