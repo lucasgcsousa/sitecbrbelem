@@ -38,7 +38,7 @@ Os estilos principais ficam em `src/App.css` e `src/index.css`.
 O workflow `.github/workflows/update-social-media.yml` roda todos os dias às 08:00 de Belém/São Paulo e também pode ser executado manualmente pelo GitHub Actions.
 
 - YouTube: atualizado pelo feed público do canal `@cbrbarao3012`.
-- Instagram: requer os secrets `IG_USER_ID` e `IG_GRAPH_ACCESS_TOKEN` configurados no repositório do GitHub.
+- Instagram: requer os secrets `IG_USER_ID` e `IG_GRAPH_ACCESS_TOKEN` da conta `@cbr.barao` configurados no repositório do GitHub. Se a conta configurada for outra, as publicações existentes são preservadas.
 - Quando houver mudança, o workflow commita `src/data/socialMedia.json` e novas imagens em `public/social`.
 - Deploy na Vercel pelo workflow: configure também `VERCEL_TOKEN`, `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID`. Se a integração Git da Vercel já estiver ativa, o deploy também pode acontecer automaticamente pelo push.
 

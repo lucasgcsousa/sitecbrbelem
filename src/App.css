@@ -758,9 +758,25 @@
   min-height: 112px;
   overflow: hidden;
   border-radius: 8px;
-  background: #161622;
+  background: linear-gradient(145deg, #6c3555, #24243a 68%, #111522);
   color: #fff;
   text-decoration: none;
+}
+
+.instagram-card:nth-child(3n + 2) {
+  background: linear-gradient(145deg, #83543d, #34243a 68%, #111522);
+}
+
+.instagram-card:nth-child(3n) {
+  background: linear-gradient(145deg, #345d70, #282640 68%, #111522);
+}
+
+.instagram-card-icon {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .instagram-card::after {

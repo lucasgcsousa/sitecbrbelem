@@ -7,6 +7,7 @@ const SOCIAL_DIR = path.resolve('public/social')
 const YOUTUBE_CHANNEL_ID = 'UC46iVi1yd_PHup2MqLJSmoA'
 const YOUTUBE_LIMIT = 4
 const INSTAGRAM_LIMIT = 6
+const INSTAGRAM_USERNAME = 'cbr.barao'
 
 const monthNames = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 
@@ -46,7 +47,7 @@ async function fetchJson(url) {
   const response = await fetch(url)
 
   if (!response.ok) {
-    throw new Error(`Request failed ${response.status}: ${url}`)
+    throw new Error(`Request failed (${response.status}).`)
   }
 
   return response.json()
@@ -143,6 +144,16 @@ async function fetchInstagramPosts(currentPosts) {
 
   if (!accessToken || !instagramUserId) {
     console.log('Instagram ignorado: configure IG_USER_ID e IG_GRAPH_ACCESS_TOKEN para atualizar automaticamente.')
+    return currentPosts
+  }
+
+  const accountUrl = new URL(`https://graph.facebook.com/v25.0/${instagramUserId}`)
+  accountUrl.searchParams.set('fields', 'username')
+  accountUrl.searchParams.set('access_token', accessToken)
+  const account = await fetchJson(accountUrl)
+
+  if (account.username?.toLowerCase() !== INSTAGRAM_USERNAME) {
+    console.warn(`Instagram ignorado: a conta configurada não corresponde a @${INSTAGRAM_USERNAME}.`)
     return currentPosts
   }
 

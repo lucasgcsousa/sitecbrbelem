@@ -12,9 +12,7 @@ import {
 } from 'lucide-react'
 import aboutVideoThumb from './assets/about-video-thumb.jpg'
 import churchLogo from './assets/cbr-barao-logo.svg'
-import theologyImage from './assets/formacao-teologia.jpeg'
 import heroImage from './assets/worship-service.jpg'
-import resignificarImage from './assets/imersao-ressignificar.jpeg'
 import revoLogo from './assets/revo-tecnologia-logo.png'
 import socialMedia from './data/socialMedia.json'
 import { isSupabaseConfigured, supabase } from './supabaseClient'
@@ -32,25 +30,6 @@ const shortcuts = [
 const worshipCards = [
   { title: 'Culto da família', info: 'Domingo • 18h00', text: 'Presencial e Online', tone: 'violet' },
   { title: 'Quarta profética', info: 'Quarta • 19h30', text: 'Presencial', tone: 'rose' },
-]
-
-const eventCards = [
-  {
-    title: 'Imersão Ressignificar',
-    date: '17 e 18 Out 2026',
-    text: 'Preenchendo a lacuna entre o saber e o fazer.',
-    image: resignificarImage,
-    tone: 'resignificar-event',
-    action: 'resignificarVideo',
-  },
-  {
-    title: 'Formação em Teologia',
-    date: 'Curso online',
-    text: 'Bíblia, doutrina e ministério. Matrículas abertas.',
-    image: theologyImage,
-    tone: 'theology-event',
-    href: 'https://hotm.io/wIG16FF',
-  },
 ]
 
 const connectItems = [
@@ -129,7 +108,6 @@ function App() {
   const [isGenerosityOpen, setIsGenerosityOpen] = useState(false)
   const [isEntrepreneursOpen, setIsEntrepreneursOpen] = useState(false)
   const [isProfessionalFormOpen, setIsProfessionalFormOpen] = useState(false)
-  const [isResignificarOpen, setIsResignificarOpen] = useState(false)
   const [professionals, setProfessionals] = useState(() => (isSupabaseConfigured ? [] : getStoredProfessionals()))
   const [professionalForm, setProfessionalForm] = useState(emptyProfessionalForm)
   const [professionalFormError, setProfessionalFormError] = useState('')
@@ -384,29 +362,8 @@ function App() {
           <section className="side-section" id="eventos">
             <div className="side-heading">
               <h2>Eventos</h2>
-              <a href="#eventos">Ver todos</a>
             </div>
-
-            <div className="event-grid">
-              {eventCards.map((event, index) => (
-                <ImageCard className={`event-card event-${index + 1} ${event.tone ?? ''}`} image={event.image} imageAlt={event.imageAlt} key={event.title}>
-                  {event.layout === 'poster' ? (
-                    <span className="visually-hidden">{`${event.title} - ${event.date} - ${event.text}`}</span>
-                  ) : (
-                    <>
-                      <h3>{event.title}</h3>
-                      <strong>{event.date}</strong>
-                      <p>{event.text}</p>
-                      {event.action === 'resignificarVideo' ? (
-                        <button type="button" onClick={() => setIsResignificarOpen(true)} aria-haspopup="dialog" aria-expanded={isResignificarOpen}>Saiba mais</button>
-                      ) : (
-                        <a href={event.href ?? '#eventos'} target={event.href ? '_blank' : undefined} rel={event.href ? 'noreferrer' : undefined}>Saiba mais</a>
-                      )}
-                    </>
-                  )}
-                </ImageCard>
-              ))}
-            </div>
+            <p className="professional-empty">Nenhum evento anunciado no momento.</p>
           </section>
 
           <section className="about-block social-projects-block" id="projetos-sociais">
@@ -435,14 +392,14 @@ function App() {
 
           <section className="side-section instagram-section">
             <div className="side-heading">
-              <h2>No Instagram <span>| @cbr_belem</span></h2>
-              <a href="https://www.instagram.com/cbr_belem/" target="_blank" rel="noreferrer">Ver perfil</a>
+              <h2>No Instagram <span>| @cbr.barao</span></h2>
+              <a href="https://www.instagram.com/cbr.barao/" target="_blank" rel="noreferrer">Ver perfil</a>
             </div>
 
             <div className="instagram-strip">
               {instagramPosts.map((post) => (
                 <a className="instagram-card" href={post.url} target="_blank" rel="noreferrer" key={post.url} aria-label={`Abrir ${post.title} no Instagram`}>
-                  <img src={post.image} alt={post.title} />
+                  {post.image ? <img src={post.image} alt="" /> : <Camera className="instagram-card-icon" size={26} aria-hidden="true" />}
                   <span className="instagram-card-type">{post.type}</span>
                   <span className="instagram-card-info">
                     <small>{post.date}</small>
@@ -507,7 +464,7 @@ function App() {
               <Logo />
               <p>Uma família restaurando famílias em Belém.</p>
               <div className="social-row">
-                <a href="https://www.instagram.com/cbr_belem/" aria-label="Instagram" target="_blank" rel="noreferrer"><Camera size={17} /></a>
+                <a href="https://www.instagram.com/cbr.barao/" aria-label="Instagram" target="_blank" rel="noreferrer"><Camera size={17} /></a>
                 <a href="https://www.youtube.com/@cbrbarao3012" aria-label="YouTube" target="_blank" rel="noreferrer"><Play size={17} /></a>
                 <a href="https://wa.me/5591984971018" aria-label="WhatsApp" target="_blank" rel="noreferrer"><MessageCircle size={17} /></a>
               </div>
@@ -556,32 +513,6 @@ function App() {
 
             <div className="pdf-image-wrap">
               <img src="/generosidade-render.png" alt="Exerça sua generosidade" />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {isResignificarOpen && (
-        <div className="pdf-modal resignificar-modal" role="dialog" aria-modal="true" aria-label="Imersão Ressignificar" onClick={() => setIsResignificarOpen(false)}>
-          <div className="pdf-modal-panel resignificar-modal-panel" onClick={(event) => event.stopPropagation()}>
-            <div className="pdf-modal-header">
-              <div>
-                <span>Evento</span>
-                <h2>Imersão Ressignificar</h2>
-              </div>
-              <button type="button" onClick={() => setIsResignificarOpen(false)} aria-label="Fechar popup">
-                <X size={20} />
-              </button>
-            </div>
-
-            <div className="resignificar-video-body">
-              <video controls playsInline preload="metadata">
-                <source src="/video-resignificar.mp4" type="video/mp4" />
-              </video>
-
-              <a className="resignificar-register-button" href="https://jim.com/a/institutocia" target="_blank" rel="noreferrer">
-                INSCREVA-SE
-              </a>
             </div>
           </div>
         </div>
